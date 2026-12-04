@@ -1,0 +1,18 @@
+services:
+  agenttrace:
+    build: .
+    container_name: agenttrace
+    ports:
+      - "8000:8000"
+    environment:
+      AGENTTRACE_DB: /data/agenttrace.db
+      AGENTTRACE_DATASETS_DIR: /app/examples/datasets
+      # 开启鉴权（留空则不鉴权）
+      AGENTTRACE_API_KEY: "${AGENTTRACE_API_KEY:-}"
+      # 真实模型（Playground / eval --provider live 使用）
+      AGENTTRACE_LLM_BASE_URL: "${AGENTTRACE_LLM_BASE_URL:-https://api.deepseek.com/v1}"
+      AGENTTRACE_LLM_API_KEY: "${AGENTTRACE_LLM_API_KEY:-}"
+      AGENTTRACE_LLM_MODEL: "${AGENTTRACE_LLM_MODEL:-deepseek-chat}"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgentTrace · Agent 可观测与重放平台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">AT</span>
+      <div>
+        <div class="brand-name">AgentTrace</div>
+        <div class="brand-sub">可观测 · 确定性重放 · 评测回归</div>
+      </div>
+    </div>
+    <nav class="tabs">
+      <a href="#/overview" data-tab="overview">概览</a>
+      <a href="#/traces" data-tab="traces">Traces</a>
+      <a href="#/evals" data-tab="evals">评测</a>
+      <a href="#/playground" data-tab="playground">Playground</a>
+    </nav>
+    <div class="topbar-right">
+      <select id="project-select" title="项目"></select>
+      <button id="key-btn" class="ghost" title="设置 API Key">API Key</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="view" id="view-overview" hidden></section>
+    <section class="view" id="view-traces" hidden></section>
+    <section class="view" id="view-trace" hidden></section>
+    <section class="view" id="view-evals" hidden></section>
+    <section class="view" id="view-eval" hidden></section>
+    <section class="view" id="view-playground" hidden></section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

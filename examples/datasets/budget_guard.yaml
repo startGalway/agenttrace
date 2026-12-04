@@ -1,0 +1,22 @@
+name: budget-guard
+description: >
+  预算回归演示集：成本/延迟阈值被故意收紧，用来验证「预算超标能被评测拦住」。
+  在 deterministic 模式下必然失败（成本阈值 0），属于预期行为。
+
+defaults:
+  max_steps: 6
+
+cases:
+  - id: cost-exceeded
+    description: 单次任务成本上限为 0，必然触发预算断言失败
+    task: 差旅报销标准是多少？
+    expected:
+      must_call: [kb_search]
+      max_cost_usd: 0.0
+
+  - id: latency-budget
+    description: 延迟预算极小，演示延迟断言
+    task: 帮我计算 999*999
+    expected:
+      tool_sequence: [calculator]
+      max_latency_ms: 0.001
